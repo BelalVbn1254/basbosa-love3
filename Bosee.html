@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>بسبوسة ❤️</title>
+<link rel="stylesheet" href="bose.css">
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<nav>
+    <button onclick="showPage('home')">🏠 الرئيسية</button>
+    <button onclick="showPage('gallery')">📸 صورنا</button>
+</nav>
+
+<!-- الصفحة الرئيسية -->
+<div id="home" class="page active">
+    <div class="card">
+        <h1>بسبوسة ❤️</h1>
+        <p class="msg">أنا عارفك من امبارح… بس قلبي سبقني وحبك 💕</p>
+        <p id="counter"></p>
+        <button class="love-btn" onclick="love()">اضغطي هنا يا بسبوسة 💖</button>
+    </div>
+</div>
+
+<!-- صفحة الصور -->
+<div id="gallery" class="page">
+    <div class="card">
+        <h2>صورنا 📸</h2>
+        <input type="file" id="upload" accept="image/*">
+        <div id="images"></div>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()">🎵 شغل الأغنية يا بسبوسة</button>
+<script>
+// تشغيل الأغنية
+let music = document.getElementById("music");
+
+function startMusic() {
+    music.play().catch(() => {});
+    document.removeEventListener("click", startMusic);
+    document.removeEventListener("touchstart", startMusic);
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+
+
+// قلوب طايرة
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+<script>
+// التنقل
+function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+}
+
+// العداد من امبارح
+let startDate = new Date();
+startDate.setDate(startDate.getDate() - 1);
+
+function updateCounter() {
+    let now = new Date();
+    let diff = now - startDate;
+
+    let h = Math.floor(diff / (1000 * 60 * 60));
+    let m = Math.floor((diff / (1000 * 60)) % 60);
+    let s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("counter").innerText =
+        `عدّى ${h} ساعة و ${m} دقيقة و ${s} ثانية من حبنا ❤️`;
+}
+
+// قلوب طايرة
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+
+setInterval(updateCounter, 1000);
+
+// زر الحب
+function love() {
+    alert("بحبك يا بسبوسة 💕");
+}
+
+// الصور
+let upload = document.getElementById("upload");
+let imagesDiv = document.getElementById("images");
+
+function loadImages() {
+    let images = JSON.parse(localStorage.getItem("photos") || "[]");
+    imagesDiv.innerHTML = "";
+    images.forEach(src => {
+        let img = document.createElement("img");
+        img.src = src;
+        imagesDiv.appendChild(img);
+    });
+}
+
+upload.addEventListener("change", function() {
+    let file = this.files[0];
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        let images = JSON.parse(localStorage.getItem("photos") || "[]");
+        images.push(e.target.result);
+        localStorage.setItem("photos", JSON.stringify(images));
+        loadImages();
+    };
+
+    if (file) reader.readAsDataURL(file);
+});
+
+loadImages();
+</script>
+
+</body>
+</html>
